@@ -4,49 +4,294 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RemoveBgPro for Mac</title>
-<meta name="description" content="Remove image backgrounds and sharpen photos with AI that runs entirely on your Mac.">
+<meta name="description" content="Remove image backgrounds with on-device AI. Hair, fur and whiskers included. Sharpen, upscale and export at full resolution. Nothing leaves your Mac.">
+<meta property="og:title" content="RemoveBgPro for Mac">
+<meta property="og:description" content="Remove backgrounds with on-device AI. Full resolution, private, fast.">
+<meta property="og:image" content="https://taipham1803.github.io/removebgpro-releases/assets/hero.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { --bg: #f7f7f9; --fg: #15151a; --muted: #5d5d6b; --card: #fff; --accent: #5b3df5; --border: #e4e4ea; }
+  :root {
+    --bg: #f6f6f8; --fg: #121216; --muted: #5c5c69; --card: #ffffff; --border: #e3e3ea;
+    --accent: #5b3df5; --accent-2: #c026d3; --accent-fg: #ffffff; --soft: #efecff; --ok: #16a34a;
+    --shadow: 0 20px 60px rgba(30, 20, 80, 0.18);
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #111114; --fg: #f2f2f5; --muted: #a0a0ad; --card: #1b1b20; --accent: #8b74ff; --border: #2a2a31; }
+    :root:not([data-theme="light"]) {
+      --bg: #0e0e12; --fg: #f3f3f6; --muted: #a2a2b0; --card: #17171d; --border: #2a2a33;
+      --accent: #8b74ff; --accent-2: #e070f0; --soft: #1e1a33; --ok: #4ade80;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-         background: var(--bg); color: var(--fg); }
-  main { max-width: 720px; margin: 0 auto; padding: 72px 16px 48px; }
-  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .lead { color: var(--muted); font-size: 19px; margin: 0 0 32px; }
-  .download { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff;
-              text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 12px; font-size: 17px; }
-  .download:hover { filter: brightness(1.08); }
-  .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
-  ul { padding: 0; list-style: none; display: grid; gap: 12px; margin: 40px 0; }
-  li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-  li b { display: block; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); overflow-x: hidden;
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+         -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); }
-  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); padding-top: 20px; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.6) blur(16px);
+        -webkit-backdrop-filter: saturate(1.6) blur(16px);
+        background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  nav .brand { font-weight: 700; letter-spacing: -0.01em; color: var(--fg); text-decoration: none; }
+  nav .links { display: flex; gap: 20px; align-items: center; font-size: 15px; }
+  nav .links a { color: var(--muted); text-decoration: none; }
+  nav .links a.cta { color: var(--accent-fg); background: var(--accent); padding: 7px 14px; border-radius: 999px; }
+
+  header.hero { text-align: center; padding: 72px 0 40px; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent);
+             background: var(--soft); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 auto 18px; max-width: 14ch; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2));
+             -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: clamp(18px, 2.2vw, 21px); max-width: 640px; margin: 0 auto 30px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; text-decoration: none;
+         padding: 14px 22px; border-radius: 14px; border: 1px solid transparent; transition: transform .15s, filter .15s; }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); }
+  .btn.secondary { background: var(--card); color: var(--fg); border-color: var(--border); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .showcase { margin: 40px auto 0; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+              border: 1px solid var(--border); background: #1e1e22; aspect-ratio: 1440 / 900; }
+  .showcase video, .showcase img { width: 100%; height: 100%; object-fit: cover; }
+
+  section { padding: 88px 0 0; }
+  h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 14px; }
+  .section-lead { color: var(--muted); font-size: 19px; max-width: 640px; margin: 0 0 32px; }
+  .split { display: grid; grid-template-columns: 1fr 1.35fr; gap: 48px; align-items: center; }
+  /* Grid items default to min-width: auto, so 1600px images would overflow narrow screens. */
+  .split > *, .trio > *, .cards > *, .pricing > * { min-width: 0; }
+  .split.reverse { grid-template-columns: 1.35fr 1fr; }
+  .split.reverse .text { order: 2; }
+  .shot { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ul.points li { padding-left: 28px; position: relative; }
+  ul.points li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .trio figure { margin: 0; }
+  .trio figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; text-align: center; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .card h3 { margin: 6px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .icon { font-size: 26px; }
+
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 860px; }
+  .plan { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
+  .plan.pro { border: 2px solid var(--accent); position: relative; }
+  .plan .badge { position: absolute; top: -12px; right: 20px; background: var(--accent); color: var(--accent-fg);
+                 font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .plan h3 { margin: 0; font-size: 20px; }
+  .price { font-size: 44px; font-weight: 750; letter-spacing: -0.02em; margin: 10px 0 2px; }
+  .price small { font-size: 16px; font-weight: 500; color: var(--muted); }
+  .plan ul.points { margin: 18px 0 24px; font-size: 15px; flex: 1; }
+  .plan .btn { justify-content: center; }
+
+  .faq { max-width: 780px; }
+  details { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { margin-top: 96px; border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer .credits { max-width: 640px; }
+
+  @media (max-width: 860px) {
+    .split, .split.reverse, .pricing { grid-template-columns: 1fr; gap: 24px; }
+    .split.reverse .text { order: 0; }
+    .trio, .cards { grid-template-columns: 1fr; }
+    nav .links a:not(.cta) { display: none; }
+    section { padding-top: 64px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>RemoveBgPro for Mac</h1>
-  <p class="lead">Remove image backgrounds and sharpen photos with AI that runs entirely on your Mac. Your photos are never uploaded.</p>
-  <a class="download" id="download" href="https://github.com/taipham1803/removebgpro-releases/releases/latest">Download for Mac</a>
-  <p class="meta" id="meta">macOS 14 or later · Apple silicon</p>
-  <ul>
-    <li><b>Several AI models</b>Pick the background-removal model that suits each photo, from Apple Vision to BiRefNet.</li>
-    <li><b>AI Enhance</b>Restore detail or upscale 2× / 4× before replacing the background.</li>
-    <li><b>Full resolution, private</b>Exports keep the original size, and everything runs offline on your Mac.</li>
-    <li><b>Automatic updates</b>The app checks for new versions and installs them for you.</li>
-  </ul>
-  <footer>
-    Signed with a Developer ID and notarized by Apple.
-    <a href="https://github.com/taipham1803/removebgpro-releases/releases">All versions</a> ·
-    <a href="appcast.xml">Update feed</a>
-  </footer>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">RemoveBgPro</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta download-link" href="https://github.com/taipham1803/removebgpro-releases/releases/latest/download/RemoveBgPro.dmg">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">On-device AI for Mac</span>
+    <h1>Remove backgrounds. <span class="grad">Keep every pixel.</span></h1>
+    <p class="lead">RemoveBgPro cuts out subjects with AI that runs on your Mac, down to hair, fur and whiskers. Then swap the background, sharpen or upscale, and export at full resolution. Your photos never leave your Mac.</p>
+    <div class="buttons">
+      <a class="btn primary download-link" href="https://github.com/taipham1803/removebgpro-releases/releases/latest/download/RemoveBgPro.dmg">Download free</a>
+      <a class="btn secondary buy-link" href="#pricing">Get Pro · $9.99</a>
+    </div>
+    <p class="meta" id="meta">macOS 14 or later · Apple silicon · Signed &amp; notarized by Apple</p>
+    <div class="showcase">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/demo-poster.webp" aria-label="RemoveBgPro in action">
+        <source src="assets/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="features" class="split">
+    <div class="text">
+      <h2>Clean cut-outs, even on fur and feathers</h2>
+      <p class="section-lead">Drag the slider to compare before and after. Masks are computed by AI and applied to your original photo, so the result keeps its full resolution.</p>
+      <ul class="points">
+        <li>Batch: drop in a folder of photos and they're processed one after another</li>
+        <li>Touch-up brush to erase or restore any edge, with undo</li>
+        <li>JPEG, PNG, HEIC, WebP and TIFF in; 24 MP photos are no problem</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="assets/hero.webp" srcset="assets/hero-800.webp 800w, assets/hero.webp 1600w" sizes="(max-width: 860px) 100vw, 640px" alt="An owl cut out from a forest background" loading="lazy"></div>
+  </section>
+
+  <section>
+    <h2>A new background in one click</h2>
+    <p class="section-lead">Keep it transparent, or put your subject on a color, a gradient, your own image, or a soft blur of the original scene.</p>
+    <div class="trio">
+      <figure><div class="shot"><img src="assets/background-color-800.webp" alt="A husky on a yellow background" loading="lazy"></div><figcaption>Solid color</figcaption></figure>
+      <figure><div class="shot"><img src="assets/background-image-800.webp" alt="A parrot on a gradient background" loading="lazy"></div><figcaption>Gradient or your own image</figcaption></figure>
+      <figure><div class="shot"><img src="assets/background-blur-800.webp" alt="A cat with a blurred background" loading="lazy"></div><figcaption>Portrait-style blur</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="split reverse">
+    <div class="text">
+      <h2>Pick the right AI for every photo</h2>
+      <p class="section-lead">Seven background-removal models, from Apple Vision (instant, built in) to BiRefNet and BEN2 for hair, fur and busy scenes. Switch any time: results are kept, so going back is instant.</p>
+      <ul class="points">
+        <li>Models download once and run offline</li>
+        <li>Each one is verified with a checksum after download</li>
+        <li>Runs on the Neural Engine, GPU or CPU, whichever is fastest</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="assets/models.webp" srcset="assets/models-800.webp 800w, assets/models.webp 1600w" sizes="(max-width: 860px) 100vw, 640px" alt="The AI model manager" loading="lazy"></div>
+  </section>
+
+  <section class="split">
+    <div class="text">
+      <h2>AI Enhance: sharper, or 4× bigger</h2>
+      <p class="section-lead">Restore detail before you cut out the subject. Sharpen keeps the size; 2× and 4× upscale with Real-ESRGAN. Turn the strength down for a lighter touch.</p>
+      <ul class="points">
+        <li>Three enhance models: fast, most natural, or faithful</li>
+        <li>Cleans up JPEG blocks and noise</li>
+        <li>Up to 64-megapixel output</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="assets/ai-enhance.webp" srcset="assets/ai-enhance-800.webp 800w, assets/ai-enhance.webp 1600w" sizes="(max-width: 860px) 100vw, 640px" alt="AI Enhance on a cat photo" loading="lazy"></div>
+  </section>
+
+  <section class="split reverse">
+    <div class="text">
+      <h2>Export the way you need</h2>
+      <p class="section-lead">PNG, WebP, HEIC, AVIF, TIFF, or JPEG on an opaque background. Set the quality and size and see the file size before you save. Or drag the result straight into another app.</p>
+      <ul class="points">
+        <li>Export All: a whole batch in one step</li>
+        <li>Copy the result with ⌘C</li>
+        <li>Transparent WebP and AVIF for the web</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="assets/export.webp" srcset="assets/export-800.webp 800w, assets/export.webp 1600w" sizes="(max-width: 860px) 100vw, 640px" alt="Export settings with WebP selected" loading="lazy"></div>
+  </section>
+
+  <section>
+    <h2>Private by design</h2>
+    <p class="section-lead">No uploads, no account, no subscription.</p>
+    <div class="cards">
+      <div class="card"><div class="icon">🔒</div><h3>Stays on your Mac</h3><p>Every model runs locally. Your photos are never sent anywhere.</p></div>
+      <div class="card"><div class="icon">⚡️</div><h3>Fast on Apple silicon</h3><p>Uses Core ML and the Neural Engine. Apple Vision cuts out a photo in a fraction of a second.</p></div>
+      <div class="card"><div class="icon">🔄</div><h3>Automatic updates</h3><p>New versions install themselves. Every update is signed and verified first.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="section-lead">Start free. Upgrade once, keep it forever.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul class="points">
+          <li>Apple Vision background removal</li>
+          <li>Colors, gradients, images and blur backgrounds</li>
+          <li>Touch-up brush</li>
+          <li>Full-resolution export in every format</li>
+        </ul>
+        <a class="btn secondary download-link" href="https://github.com/taipham1803/removebgpro-releases/releases/latest/download/RemoveBgPro.dmg">Download free</a>
+      </div>
+      <div class="plan pro">
+        <span class="badge">One-time purchase</span>
+        <h3>Pro</h3>
+        <div class="price">$9.99 <small>once</small></div>
+        <ul class="points">
+          <li>Everything in Free</li>
+          <li>6 advanced AI models (BiRefNet, BEN2, ormbg and more)</li>
+          <li>AI Enhance: sharpen, 2× and 4× upscale</li>
+          <li>Export All for batches</li>
+          <li>Free updates for version 1.x</li>
+        </ul>
+        <a class="btn primary buy-link" href="#pricing">Buy Pro</a>
+      </div>
+    </div>
+    <p class="meta">Prices in USD; taxes are calculated at checkout. Payments are handled by Polar, our merchant of record.</p>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Questions</h2>
+    <details><summary>How do I unlock Pro?</summary>
+      <p>Buy Pro, and your license key arrives by email. In the app, choose <b>RemoveBgPro ▸ Upgrade to Pro…</b>, paste the key and click Activate.</p></details>
+    <details><summary>Can I use my license on more than one Mac?</summary>
+      <p>Yes, on up to 3 of your Macs. To move it, choose <b>Deactivate on This Mac</b> in the license window, then activate on the new Mac.</p></details>
+    <details><summary>Does it need an internet connection?</summary>
+      <p>Only to download AI models, to activate your license, and to check for updates. Removing backgrounds works fully offline.</p></details>
+    <details><summary>Which Macs are supported?</summary>
+      <p>Macs with Apple silicon (M1 or later) running macOS 14 Sonoma or later.</p></details>
+    <details><summary>Is it safe to install?</summary>
+      <p>Yes. The app is signed with a Developer ID and notarized by Apple, and every update is verified with a cryptographic signature before it's installed.</p></details>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <b>RemoveBgPro</b><br>
+      <a href="https://github.com/taipham1803/removebgpro-releases/releases">All versions</a> ·
+      <a href="appcast.xml">Update feed</a>
+    </div>
+    <div class="credits">
+      Sample photos: CC0 images from Unsplash via Wikimedia Commons, by
+      <a href="https://commons.wikimedia.org/wiki/File:Orange_eyed_owl_(Unsplash).jpg">Harm Weustink</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Siberian_Husky_(Unsplash).jpg">Ellie Lord</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Red_and_yellow_parrot_(Unsplash).jpg">Dominik Vayrynen</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Ginger_long-haired_cat_(Unsplash).jpg">Dorota Dylka</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Wide-eyed_tiger_cat_(Unsplash).jpg">Caleb Woods</a> and
+      <a href="https://commons.wikimedia.org/wiki/File:Vintage_camera_1_(Unsplash).jpg">Pacto Visual</a>.
+    </div>
+  </div>
+</footer>
+
 <script>
-  // Show the latest version from the Sparkle feed and link straight to its download.
+  // Polar checkout link for Pro (Polar dashboard ▸ Products ▸ Checkout links).
+  // Until it's set, the Buy buttons scroll to the pricing section.
+  const CHECKOUT_URL = "";
+  if (CHECKOUT_URL) document.querySelectorAll(".buy-link").forEach(a => { a.href = CHECKOUT_URL; });
+
+  // Latest version from the Sparkle feed: show it and link its DMG.
   fetch("appcast.xml", { cache: "no-cache" })
     .then(r => r.text())
     .then(text => {
@@ -55,13 +300,10 @@
       if (!item) return;
       const ns = "http://www.andymatuschak.org/xml-namespaces/sparkle";
       const version = item.getElementsByTagNameNS(ns, "shortVersionString")[0]?.textContent;
-      const enclosure = item.querySelector("enclosure");
-      const date = item.querySelector("pubDate")?.textContent;
-      if (enclosure) document.getElementById("download").href = enclosure.getAttribute("url");
-      if (version) {
-        const when = date ? " · " + new Date(date).toLocaleDateString() : "";
-        document.getElementById("meta").textContent = "Version " + version + when + " · macOS 14 or later · Apple silicon";
-      }
+      const url = item.querySelector("enclosure")?.getAttribute("url");
+      if (url) document.querySelectorAll(".download-link").forEach(a => { a.href = url; });
+      if (version) document.getElementById("meta").textContent =
+        "Version " + version + " · macOS 14 or later · Apple silicon · Signed & notarized by Apple";
     })
     .catch(() => {});
 </script>
