@@ -6,6 +6,15 @@
     <description>Updates for RemoveBgPro for macOS.</description>
     <language>en</language>
     <item>
+      <title>Version 1.1.0</title>
+      <pubDate>Sat, 28 Nov 2026 19:15:18 GMT</pubDate>
+      <sparkle:version>202611281913</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h2>RemoveBgPro 1.1.0</h2><p>## RemoveBgPro 1.1.0</p><p>**New: RemoveBgPro Pro, $2.99 one-time purchase**</p><p>- Try every AI model and setting for free and see the full result. Pro is only needed to export results made with Pro features.</p><p>- Free: export with Apple Vision and ormbg, and AI Enhance up to 2× with QuickSRNet Large.</p><p>- Pro: export with BiRefNet, BiRefNet Lite, BEN2, MODNet and RMBG-1.4, AI Enhance up to 4× with all three models, and Export All.</p><p>- Buy and activate from **RemoveBgPro ▸ Upgrade to Pro…**. A license works on up to 3 Macs.</p><p>**Improvements**</p><p>- The AI model manager now lists only models you can download.</p>]]></description>
+      <enclosure url="https://github.com/taipham1803/removebgpro-releases/releases/download/v1.1.0/RemoveBgPro-1.1.0.dmg" type="application/octet-stream" sparkle:edSignature="vzV+Y+N0cWxQwGtvdl0W5pKWsf+rpQSZ2BHRkgYQD97o3jqh5t5sZppcSVg+JL8h7oSzZIeAkAbDZm/otwPzAw==" length="17666409"/>
+    </item>
+    <item>
       <title>Version 1.0.0</title>
       <pubDate>Sat, 28 Nov 2026 08:10:15 GMT</pubDate>
       <sparkle:version>202611280808</sparkle:version>
