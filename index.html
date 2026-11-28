@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoveBgPro for Mac</title>
+<meta name="description" content="Remove image backgrounds and sharpen photos with AI that runs entirely on your Mac.">
+<style>
+  :root { --bg: #f7f7f9; --fg: #15151a; --muted: #5d5d6b; --card: #fff; --accent: #5b3df5; --border: #e4e4ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111114; --fg: #f2f2f5; --muted: #a0a0ad; --card: #1b1b20; --accent: #8b74ff; --border: #2a2a31; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+         background: var(--bg); color: var(--fg); }
+  main { max-width: 720px; margin: 0 auto; padding: 72px 16px 48px; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); font-size: 19px; margin: 0 0 32px; }
+  .download { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff;
+              text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 12px; font-size: 17px; }
+  .download:hover { filter: brightness(1.08); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  ul { padding: 0; list-style: none; display: grid; gap: 12px; margin: 40px 0; }
+  li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  li b { display: block; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RemoveBgPro for Mac</h1>
+  <p class="lead">Remove image backgrounds and sharpen photos with AI that runs entirely on your Mac. Your photos are never uploaded.</p>
+  <a class="download" id="download" href="https://github.com/taipham1803/removebgpro-releases/releases/latest">Download for Mac</a>
+  <p class="meta" id="meta">macOS 14 or later · Apple silicon</p>
+  <ul>
+    <li><b>Several AI models</b>Pick the background-removal model that suits each photo, from Apple Vision to BiRefNet.</li>
+    <li><b>AI Enhance</b>Restore detail or upscale 2× / 4× before replacing the background.</li>
+    <li><b>Full resolution, private</b>Exports keep the original size, and everything runs offline on your Mac.</li>
+    <li><b>Automatic updates</b>The app checks for new versions and installs them for you.</li>
+  </ul>
+  <footer>
+    Signed with a Developer ID and notarized by Apple.
+    <a href="https://github.com/taipham1803/removebgpro-releases/releases">All versions</a> ·
+    <a href="appcast.xml">Update feed</a>
+  </footer>
+</main>
+<script>
+  // Show the latest version from the Sparkle feed and link straight to its download.
+  fetch("appcast.xml", { cache: "no-cache" })
+    .then(r => r.text())
+    .then(text => {
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+      const item = xml.querySelector("item");
+      if (!item) return;
+      const ns = "http://www.andymatuschak.org/xml-namespaces/sparkle";
+      const version = item.getElementsByTagNameNS(ns, "shortVersionString")[0]?.textContent;
+      const enclosure = item.querySelector("enclosure");
+      const date = item.querySelector("pubDate")?.textContent;
+      if (enclosure) document.getElementById("download").href = enclosure.getAttribute("url");
+      if (version) {
+        const when = date ? " · " + new Date(date).toLocaleDateString() : "";
+        document.getElementById("meta").textContent = "Version " + version + when + " · macOS 14 or later · Apple silicon";
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
