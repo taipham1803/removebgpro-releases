@@ -5,5 +5,14 @@
     <link>https://taipham1803.github.io/removebgpro-releases/appcast.xml</link>
     <description>Updates for RemoveBgPro for macOS.</description>
     <language>en</language>
+    <item>
+      <title>Version 1.0.0</title>
+      <pubDate>Sat, 28 Nov 2026 08:10:15 GMT</pubDate>
+      <sparkle:version>202611280808</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h2>RemoveBgPro 1.0.0</h2><ul><li>First public release</li><li>Background removal with 7 AI models, running entirely on your Mac</li><li>AI Enhance: sharpen, 2× or 4× upscale with 3 models</li><li>Automatic updates</li></ul>]]></description>
+      <enclosure url="https://github.com/taipham1803/removebgpro-releases/releases/download/v1.0.0/RemoveBgPro-1.0.0.dmg" type="application/octet-stream" sparkle:edSignature="hRmHhiVC2KlLK/e273eRn5d4RayCYUOrhP38JoFHqINKpadyi+tlCjD/CO8xlH0OEGJ1EDmrjCJVn9u8OMLRCA==" length="17617737"/>
+    </item>
   </channel>
 </rss>
