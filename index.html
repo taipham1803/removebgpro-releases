@@ -10,6 +10,10 @@
 <meta property="og:image" content="https://taipham1803.github.io/removebgpro-releases/assets/hero.webp">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
     --bg: #f6f6f8; --fg: #121216; --muted: #5c5c69; --card: #ffffff; --border: #e3e3ea;
@@ -83,7 +87,8 @@
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .card .icon { font-size: 26px; }
 
-  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 860px; }
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 860px; margin: 0 auto; }
+  #pricing > h2, #pricing > .section-lead, #pricing > .meta, #faq > h2 { text-align: center; margin-left: auto; margin-right: auto; }
   .plan { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
   .plan.pro { border: 2px solid var(--accent); position: relative; }
   .plan .badge { position: absolute; top: -12px; right: 20px; background: var(--accent); color: var(--accent-fg);
@@ -94,7 +99,7 @@
   .plan ul.points { margin: 18px 0 24px; font-size: 15px; flex: 1; }
   .plan .btn { justify-content: center; }
 
-  .faq { max-width: 780px; }
+  .faq { max-width: 780px; margin: 0 auto; }
   details { border-bottom: 1px solid var(--border); padding: 16px 0; }
   summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; }
   summary::-webkit-details-marker { display: none; }
